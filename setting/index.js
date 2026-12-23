@@ -3,6 +3,8 @@ import { odczytaj } from './parametry.js'
 import { domyslne, poprawne, ustawienia, opcje } from './konfiguracja.js'
 import { zwrot } from './zwrot.js'
 
+import { raport, opis } from './raport.js'
+
 AppSettingsPage({
   build({settingsStorage:m}) {
     const dane = ustawienia(m)
@@ -22,6 +24,7 @@ AppSettingsPage({
     const bledy = klucze.filter(k=>m.getItem('blad_'+k) || !poprawne(k,dane[k]))
     const proba = n => Auth({...opcje(n,dane), title:'Auth '+n,label:'Próba '+n,
       ...zwrot(n === 4,w=>{m.setItem('status',w);m.setItem('proba',String(n))})})
+    const wynik = raport(m)
     return View({style:{padding:'16px'}},[
       tekst('Wyłącznie testy. Nie loguj się do Google.'),
       ...(bledy.length ? [tekst('Popraw '+bledy.join(', '))] : [
@@ -30,8 +33,8 @@ AppSettingsPage({
           m.setItem('wynik',JSON.stringify(odczytaj(adres,dane.authorizeUrl)))})
       ]),
       przycisk('Oznacz anulowanie',()=>{m.removeItem('proba');m.setItem('status','manual_cancel')}),
-      tekst(m.getItem('wynik') || ''),
-      tekst(m.getItem('status') || ''),
+      ...opis(wynik).split('\n').map(tekst),
+      TextInput({label:'JSON',multiline:true,rows:6,value:JSON.stringify(wynik),onChange:()=>{}}),
       przycisk('Wyczyść',wyczysc),
       tekst('Konfiguracja publiczna. Bez sekretów.'),
       ...klucze.map(pole),
