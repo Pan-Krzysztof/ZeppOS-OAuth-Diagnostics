@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.5
+
+- Dodano klasyfikację PKCE, adresu powrotnego, state i nonce bez kopiowania wartości.
+
 ## 0.0.4
 
 - Rozdzielono powrót i automatyczną wymianę oraz dodano ręczne oznaczenie anulowania.
