@@ -56,3 +56,6 @@ test('odróżnij callback od tokenu i błędów',()=>{
   assert.equal(f.onAccessToken({access_token:'x'}),'token_present')
   assert.equal(zwrot(false,x=>x).onReturn({code:'x'}),'returned')
 })
+test('nie łącz domyślnego Google z obcym adresem wymiany',()=>{
+  assert.throws(()=>opcje(4,{...domyslne,requestTokenUrl:'https://test.example/token'}))
+})

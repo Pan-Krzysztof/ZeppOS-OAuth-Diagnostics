@@ -23,9 +23,13 @@ export function ustawienia(m) {
   }
   return dane
 }
+// Oba domyślne adresy Google należy zmienić razem.
+export function zgodne(dane) {
+  return (dane.authorizeUrl === google) === (dane.requestTokenUrl === domyslne.requestTokenUrl)
+}
 export function opcje(n,dane) {
   const {authorizeUrl,requestTokenUrl,clientId,scope,prompt,access_type} = dane
-  if (!Object.keys(domyslne).every(k=>poprawne(k,dane[k]))) throw new Error('config')
+  if (!zgodne(dane) || !Object.keys(domyslne).every(k=>poprawne(k,dane[k]))) throw new Error('config')
   const parametry = {}
   if (prompt) parametry.prompt = prompt
   if (access_type) parametry.access_type = access_type

@@ -1,6 +1,6 @@
 // Formularz przyjmuje wyłącznie parametry publiczne.
 import { odczytaj } from './parametry.js'
-import { domyslne, poprawne, ustawienia, opcje } from './konfiguracja.js'
+import { domyslne, zgodne, poprawne, ustawienia, opcje } from './konfiguracja.js'
 import { zwrot } from './zwrot.js'
 
 import { raport, opis } from './raport.js'
@@ -25,6 +25,7 @@ AppSettingsPage({
       } else m.setItem('blad_'+k,'1')
     }})
     const bledy = klucze.filter(k=>m.getItem('blad_'+k) || !poprawne(k,dane[k]))
+    if (!zgodne(dane)) bledy.push('authorizeUrl + requestTokenUrl')
     const proba = n => Auth({...opcje(n,dane), title:'Auth '+n,label:t('Próba ','Test ')+n,
       ...zwrot(n === 4,w=>{m.setItem('status',w);m.setItem('proba',String(n))})})
     const wynik = raport(m)
