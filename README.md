@@ -1,6 +1,6 @@
 # ZeppOS-OAuth-Diagnostics
 
-[English](#english) · [Historia zmian](CHANGELOG.md) · [MIT](LICENSE)
+[0.1.0](docs/Wydanie.md) · [English](#english) · [Historia zmian](CHANGELOG.md) · [MIT](LICENSE)
 
 ## Polski
 
