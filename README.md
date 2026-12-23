@@ -4,36 +4,37 @@
 
 ## Polski
 
-Jakie parametry wysyła Zepp po naciśnięciu przycisku Auth? Wersja 0.0.2 pozwala obejrzeć początkowe żądanie OAuth 2.0 i porównać dwie konfiguracje Google. Narzędzie jest samodzielne. Nie wymaga projektu Zadania Google ani własnego serwera.
+Narzędzie do badania żądań Zepp Auth. Telefon obsługuje próby, zegarek wyświetla instrukcję. Repozytorium jest samodzielne. Tymczasowe App ID Zepp 1874629 jest niezależne od fikcyjnego identyfikatora klienta Google.
 
-**Nie loguj się i nie udzielaj zgody.** Identyfikator klienta Google jest fikcyjny. Aplikacja nie pobiera ani nie odnawia tokenów. Numer 1874629 to tymczasowy identyfikator aplikacji Zepp, odrębny od identyfikatora klienta Google.
+**Nie loguj się do Google w próbach Zepp.** Nie wpisuj sekretów. Ustawienia są zapisywane lokalnie. Dane testowe wysyłaj tylko do dostawcy pod własną kontrolą.
 
 ### Uruchomienie
 
-Potrzebujesz Node.js, narzędzia Zeus CLI, telefonu z Zepp i Chrome oraz sparowanego Amazfit T-Rex 3 Pro (48 mm). Projekt jest przeznaczony dla Zepp OS API 3.0.0. Próby wykonano na Androidzie.
+Windows, PowerShell, Node.js 26 i Zeus CLI w PATH lub w lokalnym katalogu Zepp-Developer-Tools. Uruchom w katalogu repozytorium.
 
-1. W katalogu głównym repozytorium wykonaj `zeus build`, aby utworzyć paczkę w `dist/`.
-2. Aby zainstalować podgląd, wykonaj `zeus preview -t "Amazfit T-Rex 3 Pro (48mm)"`. Zeskanuj wygenerowany kod QR w trybie deweloperskim aplikacji Zepp.
-3. Na telefonie otwórz ustawienia **Test OAuth**. Zegarek wyświetla tylko instrukcję.
-4. Uruchom próbę 3. Skopiuj z Chrome początkowy adres niedostępnej strony i wklej go w pole **Sprawdź adres lokalnie**. Porównaj wynik z [obserwacjami](docs/Badania.md). Wybierz **Wyczyść wynik**.
-5. Otwórz kolejno próby 1 i 2. Porównaj błędy Google. Nie udostępniaj pełnych adresów ani kodów QR.
+```powershell
+node --test testy/*.mjs
+.\buduj.ps1
+.\buduj.ps1 -Podglad
+```
 
-[Przepływ OAuth](docs/OAuth.md) · [Rozwiązywanie problemów](docs/Rozwiazywanie-problemow.md)
+Skrypt kopiuje tylko aplikację do katalogu tymczasowego. Po kompilacji usuwa pliki pośrednie z ZAB poleceniem Zeus prune i zachowuje paczkę w dist. Zwykłe zeus build w katalogu repozytorium może dołączyć kod Desktop. Podgląd uruchamia Zeus preview. Zeskanuj QR w trybie deweloperskim Zepp na telefonie sparowanym z Amazfit T-Rex 3 Pro 48 mm (API 3.0). Nie publikuj QR.
+
+1. Otwórz ustawienia **OAuth Diagnostics** w Zepp. Wybierz próbę 3. Niedostępna strona jest zamierzona. Wklej tylko początkowy adres z Chrome do analizatora. Nie przesyłaj adresu innym osobom.
+2. Porównaj próby 1 i 2. Druga dodaje parametry. Przy fikcyjnym kliencie oczekiwany jest błąd Google 401. Po każdej obserwacji wyczyść wyniki.
+3. Dla własnego dostawcy zmień oba adresy HTTPS, publiczny clientId i scope. Oddziel zakresy spacjami. Wyczyść prompt i access_type, jeśli nie są obsługiwane. Sprawdź adresy ręcznie. Próba 4 pozwala Zepp wymienić kod bez sekretu. Nie zakładaj poprawnej obsługi S256 ani możliwości rejestracji domeny Zepp.
+4. Odczytaj [raport](docs/Raport.md). Reset usuwa ustawienia dostawcy i wyniki. Przełącznik języka działa osobno.
+
+[Badania](docs/Badania.md) · [OAuth](docs/OAuth.md) · [Zgodność](docs/Zgodnosc.md) · [Problemy](docs/Rozwiazywanie-problemow.md) · [Desktop](docs/Desktop.md) · [Odbiór](docs/Odbior.md)
 
 ## English
 
-An open-source diagnostic toolkit for developers and AI agents investigating OAuth 2.0 integration in Zepp OS. Explore authorization flows, redirect URIs, PKCE behavior, and OAuth parameters through practical experiments, documented findings, and reproducible tests on Amazfit devices.
+Inspect Zepp Auth requests on the phone. The watch displays instructions. Zepp app ID 1874629 is temporary. The default Google client is intentionally invalid. **Do not sign in to Google in Zepp tests or enter secrets.**
 
-Version 0.0.2 inspects initial authorization requests. It runs independently of the Google Tasks project and needs no custom server. **Do not sign in or grant consent.** The Google client ID is deliberately invalid. The temporary Zepp app ID is 1874629. This tool does not obtain or refresh tokens.
+On Windows use PowerShell, Node.js 26 and Zeus CLI. Run the three commands above from the project root for tests, an isolated build and preview. Direct Zeus builds may bundle desktop sources. Scan the private preview QR in Zepp developer mode with a paired Amazfit T-Rex 3 Pro (48 mm).
 
-### Quick start
+Open OAuth Diagnostics settings and tap English. Run test 3 and paste only the initial URL from Chrome. The invalid domain is intentional. Compare tests 1 and 2 (extra parameters). HTTP 401 is expected with the placeholder client. Clear results between observations.
 
-Use Node.js, Zeus CLI, Zepp and Chrome on Android, and a paired Amazfit T-Rex 3 Pro (48 mm). The project targets Zepp OS API 3.0.0. The interface is in Polish.
+For test 4 use a controlled test provider. Replace both HTTPS endpoints, verify them, set the public client ID and space-separated scopes. Clear unsupported options. Zepp may send a code to the token endpoint. Callback presence alone does not establish authentication. Settings are stored locally. Restore defaults after testing.
 
-1. Run `zeus build` from the repository root to create a package in `dist/`.
-2. Run `zeus preview -t "Amazfit T-Rex 3 Pro (48mm)"` and scan the QR code in Zepp developer mode.
-3. Open **Test OAuth** settings on the phone. The watch only displays instructions.
-4. Start test 3. The invalid domain is intentional. Paste the initial Chrome URL into **Sprawdź adres lokalnie**. Check for an authorization code request and the PKCE method. Select **Wyczyść wynik** to clear the result.
-5. Run tests 1 and 2. Both returned HTTP 401 with `invalid_client` during device testing. Never share full URLs or QR codes.
-
-See the Polish [test notes](docs/Badania.md), [OAuth flow](docs/OAuth.md) and [troubleshooting guide](docs/Rozwiazywanie-problemow.md).
+The JSON field contains filtered categories. Never share raw URLs. Desktop refresh testing is separate. Current device behavior and live Google token exchange require manual validation.

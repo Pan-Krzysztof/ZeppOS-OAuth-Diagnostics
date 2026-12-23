@@ -1,9 +1,9 @@
 # Jak powstaje żądanie OAuth
 
-1. Na telefonie [ekran ustawień](../setting/index.js) tworzy trzy przyciski Zepp Auth. [Funkcja opcje](../setting/parametry.js) wybiera adres i parametry dla każdej próby.
+1. Na telefonie [ekran ustawień](../setting/index.js) tworzy cztery przyciski Zepp Auth. [Funkcja opcje](../setting/konfiguracja.js) wybiera adres i parametry dla każdej próby.
 2. Zepp buduje adres autoryzacji i otwiera go w przeglądarce. Próby 1 i 2 prowadzą do Google. Próba 3 używa celowo niedostępnej domeny, aby można było obejrzeć adres.
-3. W próbie 3 użytkownik wkleja początkowy adres do analizatora. Funkcja `odczytaj` wybiera znane pola. Dla identyfikatora klienta i wyzwania PKCE pokazuje tylko obecność wartości. Z adresu powrotnego usuwa parametry i fragment.
-4. Ustawienia zapisują wynik pod kluczem `analizaV2`. Przycisk **Wyczyść wynik** usuwa ten wpis. Funkcja `onReturn` zapisuje jedynie komunikat o powrocie.
+3. W próbie 3 użytkownik wkleja początkowy adres do analizatora. Funkcja `odczytaj` wybiera znane pola. Dla identyfikatora klienta i wyzwania PKCE pokazuje tylko obecność wartości. Adres powrotny klasyfikuje bez wypisywania go.
+4. Próby 1–3 używają onReturn. Próba 4 przekazuje requestTokenUrl i onAccessToken. Moduł zwrot.js zapisuje jedynie kategorię. Analiza adresu jest osobnym wynikiem. Wyczyść wyniki usuwa obie obserwacje.
 
 ## Jak czytać wynik
 
