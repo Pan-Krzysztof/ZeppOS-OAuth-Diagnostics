@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.3
+
+- Dodano oddzielny eksperyment Desktop i lokalny test wymiany oraz odnowienia.
+
 ## 0.0.2
 
 - Rozdzielono adres autoryzacji i dodatkowe parametry przekazywane w `oAuthParams`.

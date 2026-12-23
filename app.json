@@ -8,8 +8,8 @@
     "vender": "Belina.dev",
     "description": "Diagnostyka parametrów Zepp Auth bez logowania",
     "version": {
-      "code": 2,
-      "name": "0.0.2"
+      "code": 3,
+      "name": "0.0.3"
     }
   },
   "permissions": [],
