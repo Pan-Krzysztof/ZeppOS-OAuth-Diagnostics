@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.8
+
+- Dodano dwujęzyczny ekran zegarka i przełącznik języka ustawień.
+
 ## 0.0.7
 
 - Dodano tekst i JSON z listą dozwolonych wartości.

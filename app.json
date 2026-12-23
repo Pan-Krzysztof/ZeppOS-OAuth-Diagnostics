@@ -2,14 +2,14 @@
   "configVersion": "v3",
   "app": {
     "appId": 1874629,
-    "appName": "Test OAuth",
+    "appName": "OAuth Diagnostics",
     "appType": "app",
     "icon": "icon.png",
     "vender": "Belina.dev",
-    "description": "Diagnostyka parametrów Zepp Auth bez logowania",
+    "description": "Zepp Auth diagnostics",
     "version": {
-      "code": 7,
-      "name": "0.0.7"
+      "code": 8,
+      "name": "0.0.8"
     }
   },
   "permissions": [],
@@ -58,10 +58,10 @@
   },
   "i18n": {
     "pl-PL": {
-      "appName": "Test OAuth"
+      "appName": "OAuth Diagnostics"
     },
     "en-US": {
-      "appName": "Test OAuth"
+      "appName": "OAuth Diagnostics"
     }
   },
   "defaultLanguage": "pl-PL"
