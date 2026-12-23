@@ -1,0 +1,12 @@
+# Historia zmian
+
+## 0.0.2
+
+- Rozdzielono adres autoryzacji i dodatkowe parametry przekazywane w `oAuthParams`.
+- Dodano porównanie dwóch żądań Google i trzecią próbę z domeną testową.
+- Rozszerzono lokalny analizator o obecność identyfikatora klienta i parametr `prompt`.
+
+## 0.0.1
+
+- Dodano ekran zegarka, próbę Zepp Auth z parametrami w adresie Google i lokalny odczyt wybranych pól.
+- Zaobserwowano błąd HTTP 400 związany z brakiem `client_id`.
