@@ -26,3 +26,9 @@ Analizator pokazuje wybrane pola. Odczyt z próby 3 dotyczy domeny testowej. Dwa
 ## Otwarte pytania
 
 Nie potwierdzono możliwości rejestracji adresu Zepp dla własnego klienta Google, wymiany kodu bez sekretu, wydania ani odnawiania tokenów. Nie sprawdzono innych modeli zegarków ani iOS.
+
+## Późniejsze testy lokalne
+
+Node 26 i symulacja komponentów potwierdziły obsługę formularza, filtrowanie i rozdzielenie funkcji zwrotnych. Odbiornik 127.0.0.1 pracował na prawdziwym porcie lokalnym, odpowiedzi dostawcy były syntetyczne. Sprawdzono odrzucenie obcego state, odmowę, limit czasu, błąd HTTP, brak tokenu odświeżającego i poprawną sekwencję dwóch żądań.
+
+Nie wykonywano nowego logowania, podglądu na zegarku ani kopiowania JSON w Zepp. Historyczne wyniki 0.0.2 nie stanowią odbioru nowej wersji. [Lista prób](Odbior.md).
