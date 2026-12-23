@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.7
+
+- Dodano tekst i JSON z listą dozwolonych wartości.
+
 ## 0.0.6
 
 - Dodano publiczne ustawienia dostawcy, walidację i reset.
