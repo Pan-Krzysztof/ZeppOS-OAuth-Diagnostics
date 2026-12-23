@@ -1,27 +1,22 @@
-// Trzy niezależne próby Zepp Auth. Bez wymiany kodu na token.
+// Próby diagnostyczne w ustawieniach telefonu.
 import { opcje, odczytaj } from './parametry.js'
+import { zwrot } from './zwrot.js'
 
 AppSettingsPage({
-  build({ settingsStorage: magazyn }) {
-    const sekcja = element => View({style: {padding: '10px 0', display: 'block'}}, [element])
-    const opis = tekst => sekcja(Text({paragraph: true, style: {fontSize: '15px', lineHeight: '22px', wordBreak: 'normal'}}, tekst))
-    const wynik = JSON.parse(magazyn.getItem('analizaV2') || '[]')
-    const przycisk = (numer, tytul) => sekcja(Auth({
-      ...opcje(numer), title: tytul, label: 'Otwórz próbę ' + numer,
-      onReturn: () => magazyn.setItem('analizaV2', JSON.stringify(['Powrót do Zepp bez wymiany kodu.']))
-    }))
-    return View({ style: {padding: '16px'} }, [
-      sekcja(Text({bold: true}, 'Test OAuth 0.0.2 • 48 mm')),
-      opis('Nie loguj się. Błędy są oczekiwane. Zacznij od próby 3.'),
-      przycisk(3, '3. Adres generowany przez Zepp'),
-      opis('Strona zepp-test.invalid celowo nie działa. Skopiuj adres z Chrome i wklej poniżej.'),
-      sekcja(TextInput({label: 'Sprawdź adres lokalnie', onChange: adres =>
-        magazyn.setItem('analizaV2', JSON.stringify(odczytaj(adres))) })),
-      ...wynik.map(linia => sekcja(Text({paragraph: true, style: {fontSize: '15px', wordBreak: 'break-all'}}, linia))),
-      sekcja(Button({label: 'Wyczyść wynik', onClick: () => magazyn.removeItem('analizaV2')})),
-      opis('Porównaj komunikaty Google w dwóch kolejnych próbach.'),
-      przycisk(1, '1. Google — podstawowy Auth'),
-      przycisk(2, '2. Google — dodatkowe parametry')
+  build({settingsStorage: m}) {
+    const tekst = tekst => Text({paragraph:true},tekst)
+    const zapisz = wynik => m.setItem('status',wynik)
+    const proba = n => Auth({...opcje(n), title:'Auth '+n,label:'Próba '+n,
+      ...(n === 4 ? {requestTokenUrl:'https://oauth2.googleapis.com/token'} : {}),
+      ...zwrot(n === 4,zapisz)})
+    return View({},[
+      tekst('Nie loguj się. Próba 4 bada onAccessToken.'),
+      proba(3),proba(1),proba(2),proba(4),
+      TextInput({label:'Adres próby 3',onChange:adres => m.setItem('wynik',JSON.stringify(odczytaj(adres)))}),
+      tekst(m.getItem('wynik') || ''),
+      tekst(m.getItem('status') || ''),
+      Button({label:'Oznacz anulowanie',onClick:()=>zapisz('manual_cancel')}),
+      Button({label:'Wyczyść',onClick:()=>{m.removeItem('wynik');m.removeItem('status')}})
     ])
   }
 })
