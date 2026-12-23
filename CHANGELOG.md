@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.6
+
+- Dodano publiczne ustawienia dostawcy, walidację i reset.
+
 ## 0.0.5
 
 - Dodano klasyfikację PKCE, adresu powrotnego, state i nonce bez kopiowania wartości.
