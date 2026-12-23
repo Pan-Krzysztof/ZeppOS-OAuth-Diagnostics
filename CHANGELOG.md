@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.1.0
+
+- Przygotowano lokalną paczkę dla T-Rex 3 Pro 48 mm. Odbiór sprzętowy pozostaje otwarty.
+
 ## 0.0.9
 
 - Dodano testy, izolowaną kompilację i instrukcje odbioru.

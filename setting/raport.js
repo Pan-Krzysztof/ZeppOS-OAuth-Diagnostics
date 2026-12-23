@@ -5,7 +5,7 @@ export function raport(m) {
   try { dane = JSON.parse(m.getItem('wynik') || '{}') } catch { dane = {} }
   const status = m.getItem('status')
   const nr = m.getItem('proba')
-  const wynik = {schema:1,version:'0.0.9',target:'trex3pro-48mm',
+  const wynik = {schema:1,version:'0.1.0',target:'trex3pro-48mm',
     request:dane && ['valid','invalid'].includes(dane.request) ? dane.request : 'not_tested',
     callback_test:['1','2','3','4'].includes(nr) ? nr : 'unknown',
     callback:['returned','token_present','denied','error','callback_only','manual_cancel'].includes(status)
