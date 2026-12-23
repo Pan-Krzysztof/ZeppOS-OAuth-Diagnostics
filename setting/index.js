@@ -1,22 +1,44 @@
-// Próby diagnostyczne w ustawieniach telefonu.
-import { opcje, odczytaj } from './parametry.js'
+// Formularz przyjmuje wyłącznie parametry publiczne.
+import { odczytaj } from './parametry.js'
+import { domyslne, poprawne, ustawienia, opcje } from './konfiguracja.js'
 import { zwrot } from './zwrot.js'
 
 AppSettingsPage({
-  build({settingsStorage: m}) {
-    const tekst = tekst => Text({paragraph:true},tekst)
-    const zapisz = wynik => m.setItem('status',wynik)
-    const proba = n => Auth({...opcje(n), title:'Auth '+n,label:'Próba '+n,
-      ...(n === 4 ? {requestTokenUrl:'https://oauth2.googleapis.com/token'} : {}),
-      ...zwrot(n === 4,zapisz)})
-    return View({},[
-      tekst('Nie loguj się. Próba 4 bada onAccessToken.'),
-      proba(3),proba(1),proba(2),proba(4),
-      TextInput({label:'Adres próby 3',onChange:adres => m.setItem('wynik',JSON.stringify(odczytaj(adres)))}),
+  build({settingsStorage:m}) {
+    const dane = ustawienia(m)
+    const klucze = Object.keys(domyslne)
+    const tekst = t => Text({paragraph:true,style:{wordBreak:'break-word',lineHeight:'22px'}},t)
+    const przycisk = (label,onClick) => Button({label,onClick})
+    const wyczysc = () => {
+      for (const k of ['wynik','status','analizaV2','proba']) m.removeItem(k)
+    }
+    const pole = k => TextInput({label:k,value:dane[k],onChange:w=>{
+      wyczysc()
+      if (poprawne(k,w)) {
+        m.setItem('cfg_'+k,w)
+        m.removeItem('blad_'+k)
+      } else m.setItem('blad_'+k,'1')
+    }})
+    const bledy = klucze.filter(k=>m.getItem('blad_'+k) || !poprawne(k,dane[k]))
+    const proba = n => Auth({...opcje(n,dane), title:'Auth '+n,label:'Próba '+n,
+      ...zwrot(n === 4,w=>{m.setItem('status',w);m.setItem('proba',String(n))})})
+    return View({style:{padding:'16px'}},[
+      tekst('Wyłącznie testy. Nie loguj się do Google.'),
+      ...(bledy.length ? [tekst('Popraw '+bledy.join(', '))] : [
+        proba(3),proba(1),proba(2),proba(4),
+        TextInput({label:'Adres początkowy',onChange:adres =>
+          m.setItem('wynik',JSON.stringify(odczytaj(adres,dane.authorizeUrl)))})
+      ]),
+      przycisk('Oznacz anulowanie',()=>{m.removeItem('proba');m.setItem('status','manual_cancel')}),
       tekst(m.getItem('wynik') || ''),
       tekst(m.getItem('status') || ''),
-      Button({label:'Oznacz anulowanie',onClick:()=>zapisz('manual_cancel')}),
-      Button({label:'Wyczyść',onClick:()=>{m.removeItem('wynik');m.removeItem('status')}})
+      przycisk('Wyczyść',wyczysc),
+      tekst('Konfiguracja publiczna. Bez sekretów.'),
+      ...klucze.map(pole),
+      przycisk('Przywróć ustawienia',()=>{
+        wyczysc()
+        for (const k of klucze) {m.removeItem('cfg_'+k);m.removeItem('blad_'+k)}
+      })
     ])
   }
 })

@@ -2,13 +2,6 @@
 export const proba = 'https://zepp-test.invalid/oauth'
 export const google = 'https://accounts.google.com/o/oauth2/v2/auth'
 export const dodatkowe = {access_type:'offline',prompt:'consent'}
-export function opcje(n) {
-  return {authorizeUrl:n === 3 ? proba : google,
-    clientId:'000000000000-zepp-diagnostic-invalid.apps.googleusercontent.com',
-    scope:'https://www.googleapis.com/auth/tasks',pkce:true,
-    ...(n === 1 ? {} : {oAuthParams:dodatkowe})}
-}
-
 // Nigdy nie pokazuj nieznanych wartości ani adresów powrotu.
 export const pola = {
   redirect_uri:['zepp','other'], client_id:['present'], response_type:['code','token'],
