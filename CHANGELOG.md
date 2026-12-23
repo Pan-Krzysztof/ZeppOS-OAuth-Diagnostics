@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.4
+
+- Rozdzielono powrót i automatyczną wymianę oraz dodano ręczne oznaczenie anulowania.
+
 ## 0.0.3
 
 - Dodano oddzielny eksperyment Desktop i lokalny test wymiany oraz odnowienia.
