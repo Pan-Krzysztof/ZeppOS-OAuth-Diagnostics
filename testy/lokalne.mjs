@@ -18,3 +18,16 @@ test('odrzuć błędny state, następnie wymień kod i odnów dostęp',async () 
   assert.equal(liczba,2)
   assert.equal(wynik,'Wymiana i odnowienie OK')
 })
+test('odmowa i przekroczenie czasu',async()=>{
+  const p=await rozpocznij('test')
+  const odmowa=assert.rejects(p.kod,/Brak kodu/)
+  await fetch(p.adres+'?error=access_denied&state='+p.url.searchParams.get('state'))
+  await odmowa
+  await assert.rejects((await rozpocznij('test',30)).kod,/Limit czasu/)
+})
+test('brak odnowienia i błąd HTTP',async()=>{
+  const p={kod:'test'}
+  assert.equal(await sprawdz(p,{},async()=>Response.json({access_token:'x'})),
+    'Wymiana OK, brak tokenu odświeżającego')
+  assert.equal(await sprawdz(p,{},async()=>new Response(null,{status:400})),'Brak tokenu dostępu')
+})
