@@ -1,0 +1,68 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1874629,
+    "appName": "Test OAuth",
+    "appType": "app",
+    "icon": "icon.png",
+    "vender": "Belina.dev",
+    "description": "Diagnostyka parametrów Zepp Auth bez logowania",
+    "version": {
+      "code": 1,
+      "name": "0.0.1"
+    }
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "3.0.0",
+      "minVersion": "3.0.0"
+    },
+    "type": 0
+  },
+  "targets": {
+    "trex3pro-48mm": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "trex3pro-48mm-cn",
+          "deviceSource": 10551552,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3pro-48mm",
+          "deviceSource": 10551553,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3pro-48mm-global",
+          "deviceSource": 10551555,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "pl-PL": {
+      "appName": "Test OAuth"
+    },
+    "en-US": {
+      "appName": "Test OAuth"
+    }
+  },
+  "defaultLanguage": "pl-PL"
+}
