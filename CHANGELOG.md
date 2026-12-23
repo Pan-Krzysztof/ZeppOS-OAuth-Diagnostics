@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.0.9
+
+- Dodano testy, izolowaną kompilację i instrukcje odbioru.
+
 ## 0.0.8
 
 - Dodano dwujęzyczny ekran zegarka i przełącznik języka ustawień.
