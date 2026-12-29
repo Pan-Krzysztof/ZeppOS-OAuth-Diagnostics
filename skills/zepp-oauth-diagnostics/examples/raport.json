@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "target": "trex3pro-48mm",
+  "request": "valid",
+  "callback_test": "unknown",
+  "callback": "not_observed",
+  "refresh": "not_tested",
+  "redirect_uri": "zepp",
+  "client_id": "present",
+  "response_type": "code",
+  "access_type": "offline",
+  "prompt": "consent",
+  "code_challenge": "present",
+  "code_challenge_method": "plain",
+  "state": "present",
+  "nonce": "missing"
+}

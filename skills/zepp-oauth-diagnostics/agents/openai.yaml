@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zepp OAuth Diagnostics"
+  short_description: "Interpret filtered Zepp OAuth and PKCE reports"
+  default_prompt: "Use $zepp-oauth-diagnostics to compare synthetic Zepp OAuth observations and identify checks that require a physical device."
